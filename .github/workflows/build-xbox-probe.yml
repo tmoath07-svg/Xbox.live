@@ -30,8 +30,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force out | Out-Null
-          Get-ChildItem -Recurse AppPackages -Include *.appxbundle,*.appx,*.cer,*.appxupload | ForEach-Object { Copy-Item $_.FullName out\ }
-          Copy-Item MoathXboxProbe.cer out\
+          Get-ChildItem -Path . -Recurse -Include *.appxbundle,*.appx,*.cer | ForEach-Object { Copy-Item $_.FullName out\ -Force }
           Copy-Item README-AR.txt out\ -ErrorAction SilentlyContinue
           Get-ChildItem out
       - name: Upload artifact
